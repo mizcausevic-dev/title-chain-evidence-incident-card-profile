@@ -1,0 +1,86 @@
+{
+  "incident_card_version": "0.1",
+  "incident_id": "INC-PACIFIC-COAST-2026-10-0034",
+  "issued_at": "2026-10-22T15:00:00Z",
+  "publisher": {
+    "name": "Pacific Coast Mortgage Holdings",
+    "url": "https://pacificcoast-mortgage.example/",
+    "role": "depository-institution",
+    "contact": "compliance-officer@pacificcoast-mortgage.example"
+  },
+  "incident": {
+    "title": "VendorR LoanDecision v5.2 — risk classification drift for self-employed Latino applicants in 92% of San Bernardino County tract group",
+    "summary": "On 2026-10-18 Pacific Coast's quarterly fair-lending review surfaced a statistically significant pattern: VendorR LoanDecision v5.2 recommended decline at 38% for self-employed Latino applicants in 14 San Bernardino County census tracts (n=89), vs 21% for the comparator cohort (self-employed White applicants in adjacent tracts, n=412). After human underwriter review, 12 of the AI-recommended-decline applications were approved by the underwriter (~36% of AI-recommended declines were upgraded), suggesting the AI tool was biasing downward for the protected subgroup. No adverse-action notices were issued to applicants who would have been approved post-AI-output — human-in-the-loop controls caught all of them.",
+    "type": "fair-lending-disparate-impact-detected",
+    "first_observed_at": "2026-10-18T09:00:00Z",
+    "discovered_at": "2026-10-21T16:30:00Z",
+    "affected_systems": [
+      {"name": "VendorR LoanDecision", "version": "5.2"},
+      {"name": "Pacific Coast LOS integration",       "scope": "AI recommendation engine call"}
+    ],
+    "severity": "high",
+    "status": "open"
+  },
+  "evidence": [
+    {"type": "fair-lending-committee-report",     "url": "https://pacificcoast-mortgage.example/.well-known/reports/fair-lending-2026-q3.pdf", "sha256": "0f3a1b9c8d4e5f6a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a"},
+    {"type": "vendor-bias-coverage-bundle-cited",  "url": "https://vendorr.example/.well-known/bundles/loandecision-5.2-bias-coverage-2026-q3.json", "sha256": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b"},
+    {"type": "decision-card-cited",                "url": "https://pacificcoast-mortgage.example/.well-known/decisions/PACIFIC-COAST-DEC-2026-PROPTECH-0027.json", "sha256": "2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c"}
+  ],
+  "real_estate_extensions": {
+    "severity_grade": 4,
+    "affected_transactions": {
+      "count": 89,
+      "by_loan_type": {
+        "conforming": 71,
+        "fha": 16,
+        "va": 2,
+        "jumbo": 0
+      },
+      "by_geographic_state": ["CA"],
+      "by_protected_class_impacted": ["race-ethnicity-Hispanic", "self-employment-status-as-proxy-for-race-ethnicity"]
+    },
+    "cfpb_udaap_category": "unfair-conduct",
+    "cfpb_rationale_note": "Disparate-impact pattern producing substantial consumer injury (lower approval rate for Latino applicants) not reasonably avoidable by consumer + not outweighed by countervailing benefits. UDAAP unfair-conduct threshold may be reached if pattern persists; remediation committed.",
+    "ecoa_category": "discrimination-on-protected-basis",
+    "ecoa_rationale_note": "Pattern shows AI tool produced disparate decline rates for a protected class (race-ethnicity Hispanic, used as proxy via self-employment + census tract). The 12 underwriter-upgraded loans show that human-review controls caught the bias before applicants were adversely affected, BUT the underlying AI behavior is ECOA Reg B §1002.4 implicating regardless of whether adverse-action notices were ultimately issued.",
+    "fair_housing_category": "disparate-impact-housing-decision",
+    "fair_housing_rationale_note": "Loan decisions are housing-related decisions under FHA §3604; disparate impact across a protected class triggers HUD analysis. Pacific Coast's fair-lending committee is reviewing whether the pattern of practice is structural OR contained to the discovered census tract subset.",
+    "respa_section_8_category": null,
+    "title_chain_category": null,
+    "adverse_action_notice": {
+      "issued": false,
+      "applicant_notified": false,
+      "notification_method": "no-notice-issued-because-human-controls-caught-the-bias"
+    },
+    "state_reporting_obligations": [
+      {
+        "state_code": "CA",
+        "statute_citation": "California Department of Financial Protection and Innovation (DFPI) Fair Lending Examination + California Code of Regulations Title 10 §90.0001",
+        "notification_deadline": "2026-12-21T00:00:00Z",
+        "notification_filed_at": "2026-11-15T14:00:00Z",
+        "regulator_office_url": "https://dfpi.ca.gov/"
+      }
+    ],
+    "federal_reporting_path": {
+      "cfpb_referral_planned": false,
+      "doj_referral_planned": false,
+      "hud_referral_planned": false,
+      "ftc_referral_planned": false,
+      "treasury_ofac_referral_planned": false
+    },
+    "federal_reporting_path_rationale": "Pacific Coast's fair-lending committee initially evaluated and chose not to file federal referrals because (a) human-review controls caught all consumer impact before adverse-action issuance, (b) VendorR has committed PCCP-style remediation by v5.3 in December 2026, (c) Pacific Coast is voluntarily filing with California DFPI per state regulator outreach norms. CFPB / DOJ / HUD referral will be re-evaluated if the v5.3 remediation does not close the gap by 2027-Q1."
+  },
+  "remediation": {
+    "immediate_action": "Pacific Coast suspended VendorR LoanDecision v5.2 for self-employed Latino applicants in the 14 San Bernardino County census tracts pending vendor remediation. All future applications from that subgroup route to human-only underwriting workflow.",
+    "vendor_root_cause_review_due_at": "2026-11-30T00:00:00Z",
+    "expected_vendor_remediation_release": "VendorR LoanDecision v5.3 — December 2026",
+    "fair_lending_committee_review_cadence": "weekly through 2026-12, then biweekly through 2027-Q1"
+  },
+  "audit_stream": {
+    "kind": "incident_card.real_estate.created",
+    "emitted_to": "https://pacificcoast-mortgage.example/.well-known/audit-stream/INC-PACIFIC-COAST-2026-10-0034.json",
+    "prev_hash": "0034abc123def456789a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e",
+    "this_hash": "0035def456789a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b",
+    "signed_by_key_uri": "https://pacificcoast-mortgage.example/.well-known/keys/incident-signer.json#k-2026q4"
+  }
+}

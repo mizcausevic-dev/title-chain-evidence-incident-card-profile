@@ -1,0 +1,94 @@
+{
+  "profile_id": "https://github.com/mizcausevic-dev/title-chain-evidence-incident-card-profile",
+  "profile_name": "Title Chain + Real-Estate Decision Incident Card Profile",
+  "profile_version": "0.1",
+  "based_on": {
+    "spec": "https://github.com/mizcausevic-dev/ai-incident-card-spec",
+    "spec_version": "0.1"
+  },
+  "description": "PropTech-specific profile of the AI Incident Card. Maps the spec's generic severity/type/affected_systems fields onto the federal-and-state regulator-facing taxonomies a residential-real-estate broker / mortgage lender / title company MUST navigate when an AI tool fails: CFPB UDAAP enforcement categories + ECOA Reg B adverse-event categories + Fair Housing Act incident categories + RESPA Section 8 referral / kickback categories + title-chain integrity events + state real-estate-commission incident taxonomy + per-state mortgage-AG breach-notification categories. Plus a transaction-impact severity scale that maps AI events to the deal-stage continuum a closing coordinator recognizes.",
+  "compliance_reference": {
+    "us_frameworks": [
+      {"title": "RESPA — 12 USC §2601 + 12 CFR Part 1024",                                               "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1024"},
+      {"title": "ECOA — 15 USC §1691 + 12 CFR Part 1002 (Regulation B)",                                "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1002"},
+      {"title": "Fair Housing Act — 42 USC §3601",                                                       "url": "https://www.law.cornell.edu/uscode/text/42/chapter-45"},
+      {"title": "HMDA — 12 CFR Part 1003 (Regulation C)",                                                "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1003"},
+      {"title": "CFPB UDAAP — Unfair, Deceptive, Abusive Acts and Practices",                            "url": "https://www.consumerfinance.gov/compliance/supervisory-guidance/unfair-deceptive-abusive-acts-practices-udaaps/"},
+      {"title": "GLBA Safeguards Rule — 16 CFR Part 314",                                                "url": "https://www.ftc.gov/legal-library/browse/rules/safeguards-rule"},
+      {"title": "HUD enforcement — Fair Housing Act + reasonable accommodation",                         "url": "https://www.hud.gov/program_offices/fair_housing_equal_opp"},
+      {"title": "DOJ Fair Lending enforcement",                                                          "url": "https://www.justice.gov/crt/housing-and-civil-enforcement-section"},
+      {"title": "ALTA Best Practices Framework (title insurance industry)",                              "url": "https://www.alta.org/best-practices/"}
+    ],
+    "state_frameworks_floor": [
+      {"title": "NMLS — Nationwide Mortgage Licensing System per-state requirements",                    "url": "https://nationwidelicensingsystem.org/"},
+      {"title": "NAIC + state-DOI title insurance regulation (per state)",                               "url": "https://content.naic.org/insurance-topics/title-insurance-real-estate-broker"}
+    ]
+  },
+  "language_guardrail": "This profile is readiness scaffolding for AI-system incident disclosure in PropTech contexts. It does not establish RESPA, ECOA, Fair Housing Act, HMDA, GLBA, CFPB-UDAAP, or state real-estate / mortgage / title-insurance compliance. Does not substitute for the lender / broker / title-company's incident response plan or the relevant federal / state regulator's interpretation. Per-incident severity grades are reporter-assigned by the lender's compliance officer + fair-lending committee.",
+  "transaction_impact_severity_scale": {
+    "name": "Transaction-impact severity grade",
+    "description": "Five-grade scale mapping AI real-estate / mortgage incidents to the deal-stage continuum a closing coordinator + compliance officer recognize. Anchored to whether the AI output reached the applicant, whether closing was affected, whether an adverse-action notice was issued in error, whether the deal was canceled / delayed, and whether the incident is reportable to a federal or state regulator.",
+    "grades": [
+      {"grade": 1, "label": "asymptomatic",                          "description": "Downstream control (model risk gate, fair-lending review, GLBA Safeguards monitor, manual underwriter check) caught the AI output before it reached the applicant. No transaction impact."},
+      {"grade": 2, "label": "operational-disruption",                "description": "AI output affected an operational process (vendor delay, pricing-engine misfire, automated-call routing error) but did not reach the applicant + did not affect closing timeline."},
+      {"grade": 3, "label": "applicant-facing-no-adverse-action",    "description": "AI output reached the applicant (Loan Estimate field, customer-portal recommendation, MLS recommendation) and required a correction; deal completed on or near original timeline; no adverse-action notice was issued."},
+      {"grade": 4, "label": "adverse-action-or-deal-delay",          "description": "AI output influenced an adverse-action issuance, deal cancellation, or closing delay > 7 calendar days. RESPA + ECOA + state regulator notice obligations are evaluated."},
+      {"grade": 5, "label": "fair-lending-or-redlining-implicating", "description": "Pattern-of-practice disparate-impact event implicating ECOA + Fair Housing Act + state fair-lending laws OR systemic UDAAP violation. CFPB / DOJ / HUD / state AG referral pathway evaluated."}
+    ]
+  },
+  "cfpb_udaap_categories": [
+    {"code": "unfair-conduct",                            "citation": "Dodd-Frank §1031(c)(1)",                  "description": "AI output that produces or fails to prevent unfair conduct (substantial consumer injury, not reasonably avoidable, not outweighed by benefits)"},
+    {"code": "deceptive-conduct",                         "citation": "FTC Act §5 + Dodd-Frank §1031",            "description": "AI-produced or AI-amplified material representation, omission, or practice likely to mislead a reasonable consumer"},
+    {"code": "abusive-conduct",                            "citation": "Dodd-Frank §1031(d)",                       "description": "AI conduct materially interfering with consumer's ability to understand a product, taking unreasonable advantage of lack of understanding, or taking unreasonable advantage of inability to protect consumer interests"},
+    {"code": "non-payment-of-mortgage-servicing-fees-disclosure", "citation": "12 CFR §1026.36 + CFPB enforcement", "description": "AI-driven misdirection or non-disclosure of mortgage servicing fees, loan modification fees, escrow shortage notices"}
+  ],
+  "ecoa_reg_b_incident_categories": [
+    {"code": "improper-adverse-action-notice",         "citation": "12 CFR §1002.9",                  "description": "Adverse-action notice issued incorrectly (wrong reason code, wrong applicant, missing statement of right to obtain reasons, missed 30-day window)"},
+    {"code": "discrimination-on-protected-basis",       "citation": "12 CFR §1002.4",                  "description": "AI output produced different credit decisions based on a protected class (race, color, religion, national origin, sex, marital status, age) that cannot be justified by legitimate creditworthiness analysis"},
+    {"code": "improper-spousal-signature-request",      "citation": "12 CFR §1002.7(d)",               "description": "AI required a spousal signature when ECOA does not require one"},
+    {"code": "incorrect-government-monitoring-collection","citation": "12 CFR §1002.13",                "description": "Government-monitoring information collected, recorded, or reported improperly"},
+    {"code": "failure-to-furnish-appraisal-copy",       "citation": "12 CFR §1002.14",                 "description": "Failure to furnish copy of appraisal or other written valuation to the applicant"}
+  ],
+  "fair_housing_incident_categories": [
+    {"code": "disparate-impact-housing-decision",       "citation": "42 USC §3604 + HUD enforcement",   "description": "AI-driven housing-related decision (mortgage approval, rental approval, valuation, advertising) producing different outcomes across a protected class without legitimate non-discriminatory justification"},
+    {"code": "advertising-discrimination",              "citation": "42 USC §3604(c) + 24 CFR §100.75","description": "AI-targeted advertising (Facebook, Google, MLS-listed promo) excluding a protected class from housing-related advertising"},
+    {"code": "accommodation-or-modification-denial",    "citation": "42 USC §3604(f)(3)(B) + 24 CFR §100.204", "description": "AI-driven denial of reasonable accommodation or modification request for an individual with a disability"},
+    {"code": "steering-or-redlining-detected",           "citation": "42 USC §3604(d) + CFPB redlining guidance", "description": "AI-driven steering of applicants to specific neighborhoods, properties, or loan products based on protected-class identity (or proxy variables therefor)"}
+  ],
+  "respa_section_8_categories": [
+    {"code": "improper-referral-fee",                  "citation": "12 USC §2607(a)",                  "description": "AI-driven referral with associated fee not exempted under RESPA Section 8(c)"},
+    {"code": "fee-splitting-unearned",                  "citation": "12 USC §2607(b)",                  "description": "Splitting of fee for settlement service not earned by both parties"},
+    {"code": "affiliated-business-arrangement-non-disclosure", "citation": "12 CFR §1024.15",          "description": "AI-mediated affiliated-business-arrangement disclosure not provided to consumer"}
+  ],
+  "title_chain_categories": [
+    {"code": "title-defect-not-flagged",                "citation": "ALTA Best Practices + state title insurance regulation", "description": "AI title-search tool missed a recorded defect (lien, easement, judgment, encroachment, unreleased mortgage)"},
+    {"code": "title-fraud-or-forgery-flag-missed",      "citation": "ALTA + state regulation",          "description": "AI failed to flag a likely fraudulent conveyance or forged signature in the chain of title"},
+    {"code": "incorrect-parcel-or-legal-description",   "citation": "State recorder + title regulation","description": "AI generated a title commitment with the wrong legal description, parcel ID, or APN"},
+    {"code": "lender-coverage-gap",                     "citation": "ALTA loan policy",                  "description": "AI-generated lender title policy fails to cover a risk required for the loan to close"}
+  ],
+  "field_extensions": {
+    "convention": "An AI Incident Card conforming to this profile carries an additional top-level object named `real_estate_extensions`. The federal-floor fields below are REQUIRED whenever the incident touches a credit or housing decision; state regulator metadata is appended via the `state_reporting_obligations` array.",
+    "fields": [
+      {"name": "real_estate_extensions.severity_grade",             "type": "integer", "range": "1..5", "source": "transaction_impact_severity_scale.grades[*].grade", "required": "MUST for any incident with applicant or transaction contact"},
+      {"name": "real_estate_extensions.affected_transactions",     "type": "object", "shape": "{ count: integer, by_loan_type: { conforming?, fha?, va?, jumbo? }, by_geographic_state: string[], by_protected_class_impacted: string[] }", "required": "MUST"},
+      {"name": "real_estate_extensions.cfpb_udaap_category",        "type": "string", "enum_source": "cfpb_udaap_categories[*].code", "required": "MUST when the incident is a UDAAP-implicating event"},
+      {"name": "real_estate_extensions.ecoa_category",               "type": "string", "enum_source": "ecoa_reg_b_incident_categories[*].code", "required": "MUST when the incident affects a credit decision or ECOA recordkeeping"},
+      {"name": "real_estate_extensions.fair_housing_category",       "type": "string", "enum_source": "fair_housing_incident_categories[*].code", "required": "MUST when the incident implicates a Fair Housing Act protected class"},
+      {"name": "real_estate_extensions.respa_section_8_category",    "type": "string", "enum_source": "respa_section_8_categories[*].code", "required": "MUST when the incident is a RESPA Section 8 violation event"},
+      {"name": "real_estate_extensions.title_chain_category",        "type": "string", "enum_source": "title_chain_categories[*].code", "required": "MUST when the incident affects a title commitment or title insurance policy"},
+      {"name": "real_estate_extensions.adverse_action_notice",       "type": "object", "shape": "{ issued: boolean, issued_at: RFC3339?, withdrawn_at: RFC3339?, corrected_at: RFC3339?, applicant_notified: boolean, notification_method: string }", "required": "MUST when ecoa_category implicates an adverse-action issuance"},
+      {"name": "real_estate_extensions.state_reporting_obligations", "type": "array of { state_code: string, statute_citation: string, notification_deadline: RFC3339, notification_filed_at: RFC3339?, regulator_office_url: URL? }", "required": "MUST when the incident affects applicants in states with applicable AI-incident or fair-lending notification statutes"},
+      {"name": "real_estate_extensions.federal_reporting_path",      "type": "object", "shape": "{ cfpb_referral_planned: boolean, doj_referral_planned: boolean, hud_referral_planned: boolean, ftc_referral_planned: boolean, treasury_ofac_referral_planned: boolean }", "required": "MUST when severity_grade >= 4"}
+    ]
+  },
+  "audit_stream_emission": {
+    "convention": "Each incident conforming to this profile emits ONE event of kind 'incident_card.real_estate.created' to the publisher's audit-stream. Subsequent state changes emit 'incident_card.real_estate.transition' events with the same incident_id.",
+    "signing": "Events are ed25519-signed under the publisher's signing key (convention: /.well-known/keys/incident-signer.json)."
+  },
+  "what_this_profile_is_not": [
+    "A substitute for the lender / broker / title-company's incident response plan",
+    "A regulatory submission. An actual CFPB UDAAP notification, DOJ fair-lending referral, HUD complaint, ECOA enforcement filing, or state-AG breach notification is filed through the relevant authority's own process",
+    "An attestation of fair-lending or non-discrimination compliance",
+    "A diagnostic tool. Transaction-impact severity grades + regulatory-categorization decisions are reporter-assigned, not algorithmically derived"
+  ]
+}
